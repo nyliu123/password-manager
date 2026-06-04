@@ -1,0 +1,19 @@
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: start; gap: 8px; }
+
+  .detail-field {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .result-card { grid-template-columns: 40px 1fr; }
+  .result-arrow { display: none; }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-actions { flex-direction: column; }
+}

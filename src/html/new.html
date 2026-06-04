@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Account — Password Manager</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="new">
+  <main class="app">
+    <header class="page-header">
+      <a href="index.html" class="back-link">&larr; Home</a>
+      <h1>New account</h1>
+    </header>
+
+    <section class="panel form-panel">
+      <form id="accountForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="websiteName">Website name</label>
+            <input id="websiteName" name="name" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="websiteUrl">URL</label>
+            <input id="websiteUrl" name="url" type="text" placeholder="example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="password">Password *</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" required>
+              <span class="eye-toggle">
+                <span class="asset-icon eye-off" aria-hidden="true"></span>
+                <span class="asset-icon eye-on hidden" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
+          <div class="field field-labels">
+            <label>Labels</label>
+            <div id="labelCheckboxes" class="label-checkboxes"></div>
+            <input id="customLabel" name="customLabel" type="text" placeholder="Other label..." autocomplete="off" class="custom-label-input">
+          </div>
+        </div>
+        <div class="form-actions">
+          <p id="formError" role="alert"></p>
+          <button type="submit">Add account</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.asset-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+.search-icon,
+.filter-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.eye-off { mask-image: url("../assets/eye-off.svg"); -webkit-mask-image: url("../assets/eye-off.svg"); }
+.eye-on { mask-image: url("../assets/eye-on.svg"); -webkit-mask-image: url("../assets/eye-on.svg"); }
+.search-icon { mask-image: url("../assets/search.svg"); -webkit-mask-image: url("../assets/search.svg"); }
+.filter-icon { mask-image: url("../assets/filter.svg"); -webkit-mask-image: url("../assets/filter.svg"); }
+.chevron-left-icon { mask-image: url("../assets/chevron-left.svg"); -webkit-mask-image: url("../assets/chevron-left.svg"); }
+.chevron-right-icon { mask-image: url("../assets/chevron-right.svg"); -webkit-mask-image: url("../assets/chevron-right.svg"); }
+.copy-icon { mask-image: url("../assets/copy.svg"); -webkit-mask-image: url("../assets/copy.svg"); }
+.check-icon { mask-image: url("../assets/check.svg"); -webkit-mask-image: url("../assets/check.svg"); }

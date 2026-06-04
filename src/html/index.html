@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Manager</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="index">
+  <main class="app landing">
+    <div class="landing-card">
+      <p class="eyebrow">Local Password Vault</p>
+      <h1>Password Manager</h1>
+      <p class="subhead">Manage account records from a LOCAL browser store!</p>
+      <div class="account-badge">
+        <span id="landingCount" class="landing-count">—</span>
+        <span class="landing-count-label">accounts secured</span>
+      </div>
+      <div id="corruptMessage" class="corrupt-notice hidden">
+        <p>Vault data is corrupted — account passwords cannot be decrypted.</p>
+        <p>Copy <code>raw_data.json</code> over <code>data.json</code> to restore from the plaintext backup, then reload this page.</p>
+      </div>
+      <div class="landing-actions">
+        <a href="search.html" class="btn-primary">Open vault</a>
+        <a href="new.html" class="btn-secondary">New account</a>
+      </div>
+      <button id="resetBtn" class="reset-btn">Reset vault</button>
+    </div>
+  </main>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

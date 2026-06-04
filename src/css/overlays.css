@@ -1,0 +1,144 @@
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top left, #e9edff, transparent 32rem), var(--bg);
+  z-index: 1000;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.lock-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lock-card {
+  text-align: center;
+  background: var(--panel);
+  padding: 48px 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  max-width: 400px;
+  width: 90%;
+  transition: transform 0.4s;
+}
+
+.lock-icon {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+.lock-icon.unlocked { transform: scale(1.4) rotate(-18deg); }
+
+.lock-card h2 { margin: 0 0 4px; font-size: 22px; }
+.lock-subtitle { color: var(--muted); margin: 0 0 28px; font-size: 14px; line-height: 1.5; }
+
+.lock-card input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  background: var(--bg);
+}
+.lock-card .password-wrap { margin-bottom: 12px; }
+.lock-card .password-wrap input { margin-bottom: 0; }
+
+.lock-card input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.15);
+}
+
+.lock-card button {
+  width: 100%;
+  padding: 12px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.lock-card button:hover { background: var(--brand-dark); }
+
+.lock-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 0 0 4px;
+  min-height: 20px;
+}
+
+.shake { animation: shake 0.4s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(23, 32, 51, 0.45);
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.confirm-card {
+  background: var(--panel);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(23, 32, 51, 0.2);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  animation: fadeIn 0.2s ease;
+}
+.confirm-card h3 { margin: 0 0 12px; font-size: 20px; }
+.confirm-card p { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.confirm-yes {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+}
+.confirm-yes:hover { background: #c62821; }
+.confirm-yes.confirm-neutral { background: var(--brand); }
+.confirm-yes.confirm-neutral:hover { background: var(--brand-dark); }
+.confirm-no {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+}
+.confirm-no:hover { color: var(--text); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

@@ -1,0 +1,76 @@
+.form-panel { padding: 28px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field { display: grid; gap: 8px; }
+
+label, .detail-label {
+  color: #394358;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input, select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+  padding: 13px 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(56, 88, 233, 0.12);
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrap input { padding-right: 44px; }
+
+.eye-toggle {
+  position: absolute;
+  right: 14px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 0;
+  pointer-events: auto;
+  z-index: 1;
+}
+.eye-toggle:hover { color: var(--text); }
+.eye-toggle svg { display: block; }
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-actions-btns {
+  display: flex;
+  gap: 12px;
+}
+
+#formError, #editError {
+  min-height: 20px;
+  margin-bottom: 0;
+  color: var(--danger);
+}
+#formError.success {
+  color: #1a8a3f;
+  font-weight: 700;
+}

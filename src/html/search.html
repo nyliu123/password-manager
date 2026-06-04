@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Password Manager</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="search">
+  <main class="app">
+    <header class="page-header">
+      <a href="index.html" class="back-link">&larr; Home</a>
+      <h1>Search accounts</h1>
+    </header>
+
+    <section class="search-bar">
+      <div class="search-input-wrap">
+        <input id="searchInput" type="search" placeholder="Search website, URL, username, email, label...">
+        <button id="searchBtn" class="search-btn" type="button" aria-label="Search">
+          <span class="asset-icon search-icon" aria-hidden="true"></span>
+        </button>
+        <button id="filterToggle" class="filter-toggle" type="button" aria-label="Filter by labels" title="Filter by labels">
+          <span class="asset-icon filter-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="labelFilterSection" class="label-filter-section collapsed">
+      <div id="labelFilterChips" class="label-filter-chips"></div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="section-title">
+        <h2>Results</h2>
+        <p id="resultCount"></p>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      <p>Enter a search term and press the magnifying glass to find accounts.</p>
+    </div>
+  </main>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>
