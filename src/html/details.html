@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Details — Password Manager</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="details" class="vault-auth-pending">
+  <main class="app">
+    <header class="page-header">
+      <a href="search.html" class="back-link">&larr; Search</a>
+      <h1 id="detailTitle">Account details</h1>
+    </header>
+
+    <section id="detailContent" class="panel detail-panel">
+      <div class="detail-header">
+        <img id="detailIcon" class="site-icon large" alt="">
+        <div>
+          <h2 id="detailName"></h2>
+          <a id="detailUrl" class="site-link" target="_blank" rel="noreferrer"></a>
+        </div>
+      </div>
+
+      <div id="detailLabels" class="label-row"></div>
+
+      <div class="detail-fields grid">
+        <div class="detail-field field">
+          <span class="detail-label">Website</span>
+          <div class="detail-value-wrap">
+            <span id="fieldName" class="detail-value"></span>
+            <button class="copy-btn" data-copy="name">Copy</button>
+          </div>
+        </div>
+        <div class="detail-field field">
+          <span class="detail-label">URL</span>
+          <div class="detail-value-wrap">
+            <span id="fieldUrl" class="detail-value"></span>
+            <button class="copy-btn" data-copy="url">Copy</button>
+          </div>
+        </div>
+        <div class="detail-field field">
+          <span class="detail-label">Username</span>
+          <div class="detail-value-wrap">
+            <span id="fieldUsername" class="detail-value"></span>
+            <button class="copy-btn" data-copy="username">Copy</button>
+          </div>
+        </div>
+        <div class="detail-field field">
+          <span class="detail-label">Email</span>
+          <div class="detail-value-wrap">
+            <span id="fieldEmail" class="detail-value"></span>
+            <button class="copy-btn" data-copy="email">Copy</button>
+          </div>
+        </div>
+        <div class="detail-field field">
+          <span class="detail-label">Password</span>
+          <div class="detail-value-wrap">
+            <span id="fieldPassword" class="detail-value masked"></span>
+            <div class="field-actions">
+              <button id="eyeBtn" class="icon-btn" type="button" aria-label="Toggle password visibility">
+                <span id="eyeOffIcon" class="asset-icon eye-off" aria-hidden="true"></span>
+                <span id="eyeOnIcon" class="asset-icon eye-on hidden" aria-hidden="true"></span>
+              </button>
+              <button class="copy-btn" data-copy="password">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="detail-field field">
+          <span class="detail-label">Labels</span>
+          <div class="detail-value-wrap">
+            <span id="fieldLabels" class="detail-value"></span>
+            <button class="copy-btn" data-copy="labels">Copy</button>
+          </div>
+        </div>
+        <div class="detail-field field field-note">
+          <span class="detail-label">Note</span>
+          <div class="detail-value-wrap detail-note-wrap">
+            <span id="fieldNote" class="detail-value"></span>
+            <button class="copy-btn" data-copy="note">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button id="editBtn" class="btn-primary">Edit</button>
+        <button id="deleteBtn" class="delete-btn">Delete</button>
+      </div>
+    </section>
+
+    <section id="editContent" class="panel form-panel hidden">
+      <h2>Edit account</h2>
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editId" name="id">
+        <div class="grid">
+          <div class="field">
+            <label for="editName">Website name</label>
+            <input id="editName" name="name" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="editUrl">URL</label>
+            <input id="editUrl" name="url" type="text" placeholder="example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="editUsername">Username</label>
+            <input id="editUsername" name="username" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="editEmail">Email address</label>
+            <input id="editEmail" name="email" type="email" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="editPassword">Password *</label>
+            <div class="password-wrap">
+              <input id="editPassword" name="password" type="password" autocomplete="new-password" required>
+              <span class="eye-toggle">
+                <span class="asset-icon eye-off" aria-hidden="true"></span>
+                <span class="asset-icon eye-on hidden" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
+          <div class="field field-labels">
+            <label>Labels</label>
+            <div id="editLabelCheckboxes" class="label-checkboxes"></div>
+            <input id="editCustomLabel" name="customLabel" type="text" placeholder="Other label..." autocomplete="off" class="custom-label-input">
+          </div>
+          <div class="field field-note">
+            <label for="editNote">Note</label>
+            <textarea id="editNote" name="note" placeholder="Add a note about this account..." autocomplete="off"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <p id="editError" role="alert"></p>
+          <div class="form-actions-btns">
+            <button type="button" id="cancelEditBtn" class="btn-secondary">Cancel</button>
+            <button type="submit">Save changes</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

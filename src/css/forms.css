@@ -1,0 +1,141 @@
+.form-panel { padding: 28px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field { display: grid; gap: 8px; }
+
+label, .detail-label {
+  color: #394358;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+  padding: 13px 14px;
+  outline: none;
+}
+
+textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(56, 88, 233, 0.12);
+}
+
+.field-note { grid-column: 1 / -1; }
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrap input { padding-right: 44px; }
+
+.eye-toggle {
+  position: absolute;
+  right: 14px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 0;
+  pointer-events: auto;
+  z-index: 1;
+}
+.eye-toggle:hover { color: var(--text); }
+.eye-toggle svg { display: block; }
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-actions-btns {
+  display: flex;
+  gap: 12px;
+}
+
+#formError, #editError {
+  min-height: 20px;
+  margin-bottom: 0;
+  color: var(--danger);
+}
+#formError.success {
+  color: #1a8a3f;
+  font-weight: 700;
+}
+
+body[data-page="details"] .form-panel,
+body[data-page="new"] .form-panel {
+  padding: 20px;
+}
+
+body[data-page="new"] .form-panel {
+  min-height: 549px;
+}
+
+body[data-page="new"] .form-panel form {
+  display: flex;
+  flex-direction: column;
+  min-height: 507px;
+}
+
+body[data-page="details"] .form-panel .grid,
+body[data-page="new"] .form-panel .grid {
+  gap: 12px;
+}
+
+body[data-page="details"] .form-panel .field,
+body[data-page="new"] .form-panel .field {
+  gap: 6px;
+}
+
+body[data-page="details"] .form-panel input,
+body[data-page="details"] .form-panel textarea,
+body[data-page="new"] .form-panel input,
+body[data-page="new"] .form-panel textarea {
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+body[data-page="details"] .form-panel textarea,
+body[data-page="new"] .form-panel textarea {
+  min-height: 72px;
+  resize: none;
+}
+
+body[data-page="details"] .form-panel .field-labels,
+body[data-page="new"] .form-panel .field-labels {
+  grid-column: auto;
+}
+
+body[data-page="details"] .form-actions,
+body[data-page="new"] .form-actions {
+  margin-top: 12px;
+}
+
+body[data-page="new"] .form-actions {
+  margin-top: auto;
+}
+
+body[data-page="details"] #editError,
+body[data-page="new"] #formError {
+  min-height: 16px;
+}

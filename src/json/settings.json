@@ -1,0 +1,6 @@
+{
+  "max_per_page": 4,
+  "result_card_height": "100px",
+  "result_card_gap": "12px",
+  "message_display_time_ms": 1000
+}

@@ -1,0 +1,45 @@
+{
+  "name": "local-password-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local encrypted password manager desktop app",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "dev": "electron .",
+    "serve": "node server.js",
+    "check": "node --check server.js && node --check electron/main.js",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.local.passwordmanager",
+    "productName": "Password Manager",
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "!src/json/data.json",
+      "server.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "uninstallDisplayName": "Password Manager",
+      "shortcutName": "Password Manager"
+    }
+  },
+  "packageManager": "pnpm@10.33.4",
+  "devDependencies": {
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3"
+  }
+}

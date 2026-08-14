@@ -1,0 +1,111 @@
+.landing {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 80px);
+}
+
+.landing-card {
+  text-align: center;
+  max-width: 720px;
+}
+
+.landing-card .subhead {
+  margin-bottom: 40px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.account-badge {
+  display: grid;
+  place-items: center;
+  margin: 0 0 40px;
+}
+
+.landing-count {
+  animation: float 3s ease-in-out infinite;
+  display: block;
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--brand), #7c3aed, #db2777);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-count-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.vault-transfer-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.vault-transfer-actions .btn-secondary {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.vault-transfer-status {
+  margin: 12px 0 0;
+  color: #1a8a3f;
+  font-size: 13px;
+  font-weight: 700;
+}
+.vault-transfer-status:empty { display: none; }
+.vault-transfer-status.error { color: var(--danger); }
+
+.reset-btn {
+  display: block;
+  margin: 32px auto 0;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.reset-btn:hover { color: var(--danger); }
+
+.corrupt-notice {
+  margin-bottom: 32px;
+  padding: 20px 24px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--danger);
+  text-align: left;
+}
+.corrupt-notice p { margin: 0 0 8px; }
+.corrupt-notice p:last-child { margin-bottom: 0; }
+.corrupt-notice code {
+  background: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}

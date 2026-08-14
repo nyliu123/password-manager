@@ -1,0 +1,118 @@
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.label-chip {
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--brand-dark);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.field-labels { grid-column: 1 / -1; }
+
+.label-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.label-checkbox { display: none; }
+
+.label-checkbox + .label-chip {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.label-checkbox:checked + .label-chip {
+  background: var(--brand);
+  color: #fff;
+}
+
+.custom-label-input {
+  margin-top: 4px;
+  max-width: 280px;
+}
+
+.label-filter-section {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 0 0 20px 20px;
+  box-shadow: var(--shadow);
+  max-height: 320px;
+  overflow-y: auto;
+  transition: max-height 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+}
+.label-filter-section.collapsed {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-color: transparent;
+  overflow-y: hidden;
+  pointer-events: none;
+}
+
+.label-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-empty {
+  width: 100%;
+  margin: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.filter-group-heading {
+  width: 100%;
+  margin-top: 10px;
+  padding-bottom: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-group-heading:first-child { margin-top: 0; }
+
+.filter-chip {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--chip);
+  color: var(--brand-dark);
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.filter-chip:not(.active):hover {
+  background: rgba(56, 88, 233, 0.2);
+  border-color: rgba(56, 88, 233, 0.35);
+}
+
+.filter-chip.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
