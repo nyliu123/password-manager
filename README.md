@@ -1,4 +1,16 @@
-# Password Manager
+<div align="center">
+  <img src="src/assets/logo.png" alt="Password Manager logo" width="128" height="128">
+  <h1>Password Manager</h1>
+  <p><strong>A private, local-first vault for your credentials.</strong></p>
+  <p>
+    <kbd>Electron</kbd>
+    <kbd>AES-256-GCM</kbd>
+    <kbd>PBKDF2</kbd>
+    <kbd>Vanilla JavaScript</kbd>
+  </p>
+</div>
+
+---
 
 A local Electron password manager built with vanilla HTML, CSS, JavaScript, and a small embedded Node.js server. It can also run in a regular browser for development.
 
@@ -26,7 +38,15 @@ pnpm install
 pnpm start
 ```
 
-Electron copies the existing `src/json/data.json` into its per-user application data directory the first time it starts. Desktop edits are saved to that copy, so an installed application never needs to write into its own program files.
+Electron creates a new per-user vault from the empty `src/json/default-data.json` seed the first time it starts. Desktop edits are saved to that copy, so an installed application never needs to write into its own program files. The private development vault at `src/json/data.json` is not included in packaged applications.
+
+## Build the Windows installer
+
+```bash
+pnpm build:win
+```
+
+The NSIS installer is written to `dist/Password Manager Setup <version>.exe`. The `dist/` directory is ignored by Git; attach the installer to the matching release instead of committing it.
 
 ## Run in a browser
 
@@ -56,8 +76,8 @@ If you open the HTML files directly from `src/html/`, the app can still run, but
 password-manager/
 ├── electron/main.js       # Electron main process and desktop window
 ├── package.json           # pnpm and Electron scripts
-├── launch.bat             # Windows desktop launcher
-├── CLAUDE.md              # Developer notes for Claude Code
+├── pnpm-lock.yaml         # Locked dependency versions
+├── server.js              # Static server and persistence API
 └── src/
     ├── assets/            # SVG icons and favicon
     ├── css/               # Stylesheets
@@ -65,7 +85,7 @@ password-manager/
     ├── html/              # App pages
     ├── js/                # JavaScript modules
     │   └── pages/         # Page-specific logic
-    └── json/              # Data and settings JSON
+    └── json/              # Private browser vault, empty desktop seed, and settings
 ```
 
 ## Pages
